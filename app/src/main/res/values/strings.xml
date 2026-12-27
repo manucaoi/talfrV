@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">FlatVR</string>
+
+    <!-- Navegação -->
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_controls">Controles</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Biblioteca -->
+    <string name="library_subtitle">Hub VR Flat-Screen</string>
+    <string name="library_import_apk">Importar APK</string>
+    <string name="library_importing">Analisando pacote APK…</string>
+    <string name="library_hero_badge">EMULAÇÃO FLAT-SCREEN</string>
+    <string name="library_hero_title">Seus jogos VR em tela plana</string>
+    <string name="library_hero_desc">Importe APKs VR para inspeção técnica e jogue com dois layouts completos de controle virtual 6DoF.</string>
+    <string name="library_sandbox_title">Arena Sandbox 6DoF</string>
+    <string name="library_sandbox_desc">Teste agora os joysticks de braços e locomoção com objetos interativos, raios laser e giroscópio real.</string>
+    <string name="library_sandbox_cta">Abrir Arena</string>
+    <string name="library_section_imported">APKs importados</string>
+    <string name="library_empty_title">Nenhum APK importado ainda</string>
+    <string name="library_empty_desc">Toque em \"Importar APK\" para selecionar um jogo VR (.apk) no aparelho e extrair metadados, engine e suporte OpenXR.</string>
+    <string name="library_play_button">Emular</string>
+    <string name="library_details_button">Detalhes</string>
+    <string name="library_remove_button">Remover</string>
+    <string name="library_launch_installed">Abrir instalado</string>
+    <string name="library_mode_arms">Modo Braços</string>
+    <string name="library_mode_walk">Modo Locomoção</string>
+    <string name="library_import_error">Não foi possível ler o arquivo selecionado. Escolha um arquivo .apk válido.</string>
+    <string name="library_import_success">APK analisado e adicionado à biblioteca.</string>
+    <string name="library_not_installed">Este pacote não está instalado neste dispositivo. Use o Viewport Flat-Screen ou a Ponte UDP.</string>
+
+    <!-- Controles / Studio -->
+    <string name="controls_title">Estúdio de Controles</string>
+    <string name="controls_subtitle">Personalize os dois layouts VR virtuais</string>
+    <string name="controls_mode_arms_title">Modo Braços (Dual 6DoF)</string>
+    <string name="controls_mode_arms_desc">Dois joysticks principais simulam a movimentação real dos braços esquerdo e direito no espaço, com controle de profundidade Z e todos os botões VR.</string>
+    <string name="controls_mode_walk_title">Modo Locomoção (Andar + Olhar)</string>
+    <string name="controls_mode_walk_desc">Joystick esquerdo para andar em 360° e direito para olhar/mirar com giro rápido (Snap Turn), mantendo todos os gatilhos e botões de VR.</string>
+    <string name="controls_preview_button">Testar no Viewport</string>
+    <string name="controls_tuning_title">Calibração e Ergonomia</string>
+    <string name="controls_sensitivity">Sensibilidade dos joysticks</string>
+    <string name="controls_deadzone">Zona morta (Deadzone)</string>
+    <string name="controls_arm_reach">Alcance dos braços (metros)</string>
+    <string name="controls_snap_turn">Ângulo do Snap Turn</string>
+    <string name="controls_opacity">Opacidade dos controles</string>
+    <string name="controls_button_scale">Escala dos botões</string>
+    <string name="controls_haptics">Vibração háptica nos botões</string>
+    <string name="controls_gyro">Giroscópio (Head Tracking)</string>
+
+    <!-- Ajustes e Ponte UDP -->
+    <string name="settings_title">Ajustes e Ponte UDP</string>
+    <string name="settings_subtitle">Telemetria, sensores e bridge OpenXR</string>
+    <string name="settings_udp_title">Ponte de Entrada UDP (LAN)</string>
+    <string name="settings_udp_desc">Envie em tempo real os eixos 6DoF, botões VR e orientação do giroscópio para um runtime compatível na mesma rede Wi-Fi.</string>
+    <string name="settings_udp_enable">Ativar transmissão UDP</string>
+    <string name="settings_udp_host">Endereço IP destino</string>
+    <string name="settings_udp_port">Porta UDP</string>
+    <string name="settings_udp_test">Enviar pacote de teste</string>
+    <string name="settings_udp_status_off">Desativada</string>
+    <string name="settings_udp_status_on">Transmitindo em tempo real</string>
+    <string name="settings_device_title">Diagnóstico do dispositivo</string>
+    <string name="settings_compat_title">Sobre compatibilidade de APKs VR</string>
+    <string name="settings_compat_body">Por segurança e política do Android, este aplicativo não executa código binário (.dex/.so) de APKs externos não instalados dentro do próprio processo. Ao importar um APK, o FlatVR inspeciona o pacote real, identifica engines e SDKs VR (OpenXR, Meta/OVR, Unity, Unreal, Godot), prepara o viewport flat-screen 6DoF com os dois layouts completos de controle e permite transmitir os comandos via Ponte UDP ou abrir o app se já estiver instalado.</string>
+
+    <!-- Player / Viewport Flat-Screen -->
+    <string name="player_mode_arms_short">Braços</string>
+    <string name="player_mode_walk_short">Andar</string>
+    <string name="player_recenter">Centralizar</string>
+    <string name="player_gyro">Giroscópio</string>
+    <string name="player_back">Voltar</string>
+    <string name="player_hud_toggle">Ajustes do HUD</string>
+    <string name="player_apk_notice">APK inspecionado: os comandos VR atuam no Viewport Flat-Screen 6DoF e na Ponte UDP.</string>
+    <string name="player_btn_trigger">TRG</string>
+    <string name="player_btn_grip">GRP</string>
+    <string name="player_btn_menu">MENU</string>
+    <string name="player_btn_system">META</string>
+    <string name="player_btn_jump">PULAR</string>
+    <string name="player_btn_crouch">ABAIX.</string>
+    <string name="player_btn_depth_l">Z ESQ</string>
+    <string name="player_btn_depth_r">Z DIR</string>
+    <string name="player_stick_arm_l">BRAÇO ESQ</string>
+    <string name="player_stick_arm_r">BRAÇO DIR</string>
+    <string name="player_stick_walk">ANDAR</string>
+    <string name="player_stick_look">OLHAR</string>
+    <string name="player_lock_z">Travar Z</string>
+
+    <!-- Acessibilidade -->
+    <string name="cd_hero_banner">Ilustração de console VR flat-screen</string>
+    <string name="cd_empty_library">Base vazia aguardando importação de APK VR</string>
+    <string name="cd_controller_showcase">Controles VR duplos sobre base holográfica</string>
+    <string name="cd_app_icon">Ícone do aplicativo importado</string>
+    <string name="cd_recenter">Centralizar visão VR</string>
+    <string name="cd_close">Fechar</string>
+</resources>

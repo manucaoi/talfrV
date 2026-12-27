@@ -1,0 +1,6 @@
+{
+  "name": "FlatVR",
+  "description": "Emulador e hub VR flat-screen em português para importar e inspecionar APKs VR com dois layouts completos de controle virtual (Modo Braços 6DoF e Modo Locomoção).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
