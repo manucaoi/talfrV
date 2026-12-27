@@ -36,13 +36,18 @@ jobs:
             SDKMANAGER="$SDK_DIR/tools/bin/sdkmanager"
           fi
           if [ -n "$SDKMANAGER" ]; then
+            echo "Usando sdkmanager: $SDKMANAGER"
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-            "$SDKMANAGER" "platform-tools" "platforms;android-37.0" > /dev/null 2>&1 || \
-            "$SDKMANAGER" "platform-tools" "platforms;android-37" > /dev/null 2>&1 || true
+            "$SDKMANAGER" "platform-tools" "platforms;android-37.0" || \
+            "$SDKMANAGER" "platform-tools" "platforms;android-37" || true
+          else
+            echo "AVISO: sdkmanager não encontrado em $SDK_DIR"
           fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
 
       - name: Prepare debug keystore and env file
         run: |
@@ -51,6 +56,7 @@ jobs:
             tr -d '\r\n ' < debug.keystore.base64 | base64 -d > debug.keystore || rm -f debug.keystore
           fi
           if ! keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey > /dev/null 2>&1; then
+            echo "Gerando debug.keystore padrão..."
             rm -f debug.keystore
             keytool -genkeypair -v \
               -keystore debug.keystore \
@@ -68,9 +74,15 @@ jobs:
 
       - name: Build FlatVR APK
         run: |
-          sed -i 's/\r$//' gradlew
-          chmod +x gradlew
-          ./gradlew :app:assembleDebug \
+          if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
+            sed -i 's/\r$//' gradlew
+            chmod +x gradlew
+            GRADLE_CMD="./gradlew"
+          else
+            echo "Usando Gradle instalado pelo Actions..."
+            GRADLE_CMD="gradle"
+          fi
+          $GRADLE_CMD :app:assembleDebug \
             --no-configuration-cache \
             -Pandroid.builder.sdkDownload=true \
             -Dorg.gradle.jvmargs=-Xmx3g \
